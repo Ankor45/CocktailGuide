@@ -10,7 +10,14 @@ import Foundation
 class MainViewModel {
     //MARK: - Properties
     var callBack: (() -> Void)?
-    private(set) var coctails = [Coctail]() {
+    private(set) var cocktails = [Cocktail(ingredients: ["pivo","vodkajkljl jlkjjjjjjjj ljljljljljl","kola","rom","buratino","vinchik","burbon","egg","lemonchela","vodka","kola","rom","buratino","vinchik","burbon","egg","lemonchelahjhkhkhkhkh"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino", "kola","rom","buratino","vinchik","burbon","egg"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
+    ] {
         didSet {
             callBack?()
         }
@@ -18,13 +25,13 @@ class MainViewModel {
     
     //MARK: - Lifecycle
     init() {
-       fetchCoctails()
+        //       fetchCoctails()
     }
     
     //MARK: - Methods
-    public func fetchCoctails(_ query: String = "Vodka") {
-        APICaller.shared.getCocktailRecipes(with: query) { [weak self] coctails in
-            self?.coctails = coctails
+    public func fetchCoctails(_ query: String = "") {
+        APICaller.shared.getCocktailRecipes(with: query) { [weak self] cocktails in
+            self?.cocktails = cocktails
         }
     }
 }

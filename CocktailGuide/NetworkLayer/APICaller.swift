@@ -10,7 +10,7 @@ import Foundation
 class APICaller {
     static let shared = APICaller()
     
-    public func getCocktailRecipes(with query: String,completion: @escaping ([Coctail]) -> Void) {
+    public func getCocktailRecipes(with query: String,completion: @escaping ([Cocktail]) -> Void) {
         guard let parameter = query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
               let url = URL(string: "https://api.api-ninjas.com/v1/cocktail?name="+parameter) else { return }
         var request = URLRequest(url: url)
@@ -18,7 +18,7 @@ class APICaller {
         URLSession.shared.dataTask(with: request) { data, _, error in
             guard let data = data, error == nil else { return }
             do {
-                let jsonData = try JSONDecoder().decode([Coctail].self, from: data)
+                let jsonData = try JSONDecoder().decode([Cocktail].self, from: data)
                 completion(jsonData)
             }
             catch {

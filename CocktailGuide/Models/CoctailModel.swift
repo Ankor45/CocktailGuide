@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Coctail: Codable {
+struct Cocktail: Codable {
     let ingredients: [String]
     let instructions: String
     let name: String
