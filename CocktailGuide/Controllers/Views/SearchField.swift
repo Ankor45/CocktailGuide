@@ -22,7 +22,7 @@ class SearchField: UITextField {
         self.backgroundColor = .systemGray6
         self.font = .systemFont(ofSize: 14)
         self.tintColor = .black
-        self.attributedPlaceholder = NSAttributedString(string: "Search coctail", attributes: [NSAttributedString.Key.foregroundColor: UIColor.black.withAlphaComponent(0.5)])
+        self.attributedPlaceholder = NSAttributedString(string: "Search coctails", attributes: [NSAttributedString.Key.foregroundColor: UIColor.black.withAlphaComponent(0.5)])
         let imageView = UIImageView(frame: CGRect(x: 20, y: 2, width: 20, height: 20))
         imageView.image = UIImage(systemName: "magnifyingglass")?.withRenderingMode(.alwaysOriginal).withTintColor(UIColor.black.withAlphaComponent(0.5))
         let leftPaddingView = UIView(frame: CGRect(x: 0, y: 0, width: 20 + 20 + 10, height: 22))

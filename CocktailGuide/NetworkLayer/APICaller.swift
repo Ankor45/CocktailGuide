@@ -23,6 +23,7 @@ class APICaller {
             }
             catch {
                 print("Error: \(error)")
+                completion([])
             }
         }.resume()
     }

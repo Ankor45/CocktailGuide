@@ -14,8 +14,11 @@ class MainViewController: UIViewController {
     //MARK: - UI Components
     private let searchField = SearchField()
     private let searchButton = UIButton()
+    private let infoView = UIView()
+    private let infoLabel = UILabel()
     private lazy var fastIngredientCollectionView = UICollectionView()
     private lazy var cocktailCollectionView = UICollectionView()
+    private lazy var loader = UIActivityIndicatorView(style: .large)
     
     //MARK: - Lifecycle
     override func loadView() {
@@ -27,30 +30,50 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupLayout()
-        
-        viewModel.callBack = { [weak self] in
-            DispatchQueue.main.async {
-                self?.cocktailCollectionView.reloadData()
-            }
-        }
     }
     
     //MARK: - Methods
     private func fetchCoctailsList(with text: String) {
+        startLoader()
         viewModel.fetchCoctails(text)
         viewModel.callBack = { [weak self] in
             DispatchQueue.main.async {
                 self?.cocktailCollectionView.reloadData()
+                guard let vm = self?.viewModel else { return }
+                if !vm.cocktails.isEmpty {
+                    self?.loader.stopAnimating()
+                    self?.infoView.isHidden = true
+                } else {
+                    self?.showInfoView(with: vm.infoCase.rawValue)
+                }
             }
         }
+    }
+    private func startLoader() {
+        infoLabel.isHidden = true
+        loader.isHidden = false
+        loader.startAnimating()
+    }
+    private func showInfoView(with text: String) {
+        DispatchQueue.main.async {
+            self.infoLabel.isHidden = false
+            self.infoView.isHidden = false
+            self.loader.isHidden = true
+            self.loader.stopAnimating()
+            self.infoLabel.text = text
+        }
+        
     }
     
     //MARK: - Setup Layout
     private func setupLayout() {
         setupSearchField()
         setupSearchButton()
+        setupInfoView()
+        setupInfoLabel()
         setupCocktailCollectionView()
         setupFastIngredientCollectionView()
+        setupLoaderView()
     }
     private func setupSearchField() {
         view.addSubview(searchField)
@@ -121,6 +144,50 @@ class MainViewController: UIViewController {
             searchButton.heightAnchor.constraint(equalToConstant: 40)
         ])
     }
+    private func setupInfoView() {
+        view.addSubview(infoView)
+        infoView.backgroundColor = .systemGray6
+        infoView.layer.shadowColor = UIColor.systemPink.cgColor
+        infoView.layer.shadowOpacity = 1
+        infoView.layer.shadowRadius = 10
+        infoView.layer.shadowOffset = .init(width: 0, height: 0)
+        infoView.layer.cornerRadius = 20
+        infoView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            infoView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            infoView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            infoView.widthAnchor.constraint(equalToConstant: view.frame.width * 0.7),
+            infoView.heightAnchor.constraint(equalTo: infoView.widthAnchor)
+        ])
+    }
+    private func setupInfoLabel() {
+        infoView.addSubview(infoLabel)
+        infoLabel.text = viewModel.infoCase.rawValue
+        infoLabel.numberOfLines = .zero
+        infoLabel.textAlignment = .center
+        infoLabel.font = .systemFont(ofSize: 20)
+        infoLabel.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            infoLabel.topAnchor.constraint(equalTo: infoView.topAnchor, constant: 6),
+            infoLabel.leadingAnchor.constraint(equalTo: infoView.leadingAnchor, constant: 6),
+            infoLabel.trailingAnchor.constraint(equalTo: infoView.trailingAnchor, constant: -6),
+            infoLabel.bottomAnchor.constraint(equalTo: infoView.bottomAnchor, constant: -6)
+        ])
+    }
+    func setupLoaderView() {
+        infoView.addSubview(loader)
+        loader.isHidden = true
+        loader.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            loader.centerXAnchor.constraint(equalTo: infoView.centerXAnchor),
+            loader.centerYAnchor.constraint(equalTo: infoView.centerYAnchor)
+        ])
+        
+    }
+    
     private func createCompositionalLayout() -> UICollectionViewLayout {
         let spacing: CGFloat = 8
         let itemSize = NSCollectionLayoutSize(
