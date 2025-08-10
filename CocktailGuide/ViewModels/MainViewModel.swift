@@ -7,26 +7,29 @@
 
 import Foundation
 
+enum BasicIngredients: String, CaseIterable {
+    case vodka = "vodka"
+    case rum = "rum"
+    case gin = "gin"
+    case whiskey = "whiskey"
+    case tequila = "tequila"
+    case martini = "martini"
+    case liqueur = "liqueur"
+    case brandy = "brandy"
+}
+
 class MainViewModel {
     //MARK: - Properties
     var callBack: (() -> Void)?
-    private(set) var cocktails = [Cocktail(ingredients: ["pivo","vodkajkljl jlkjjjjjjjj ljljljljljl","kola","rom","buratino","vinchik","burbon","egg","lemonchela","vodka","kola","rom","buratino","vinchik","burbon","egg","lemonchelahjhkhkhkhkh"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino", "kola","rom","buratino","vinchik","burbon","egg"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-                                  Cocktail(ingredients: ["pivo","vodka","kola","rom","buratino"], instructions: "Ebash vse v kuchy", name: "test on the beach"),
-    ] {
+    let basicIngredientsList = BasicIngredients.allCases.self
+    private(set) var cocktails = [Cocktail]() {
         didSet {
             callBack?()
         }
     }
     
     //MARK: - Lifecycle
-    init() {
-        //       fetchCoctails()
-    }
+    init() {}
     
     //MARK: - Methods
     public func fetchCoctails(_ query: String = "") {
@@ -35,3 +38,5 @@ class MainViewModel {
         }
     }
 }
+
+

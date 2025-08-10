@@ -29,7 +29,7 @@ class IngredientCell: UICollectionViewCell {
     
     //MARK: - Methods
     func configure(with ingredient: String) {
-        ingredientLabel.text = ingredient.capitalized
+        ingredientLabel.text = "• " + ingredient.capitalized
     }
     
     //MARK: - Setup Layout
@@ -43,7 +43,7 @@ class IngredientCell: UICollectionViewCell {
         ingredientLabel.font = .systemFont(ofSize: 18)
         ingredientLabel.textColor = .black
         ingredientLabel.textAlignment = .left
-        ingredientLabel.adjustsFontSizeToFitWidth = true
+        ingredientLabel.numberOfLines = .zero
         ingredientLabel.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([

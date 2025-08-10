@@ -18,8 +18,8 @@ class SearchField: UITextField {
     }
     //MARK: - Setup Layout
     func setupLayout() {
-        self.layer.cornerRadius = 30
-        self.backgroundColor = .lightGray
+        self.layer.cornerRadius = 20
+        self.backgroundColor = .systemGray6
         self.font = .systemFont(ofSize: 14)
         self.tintColor = .black
         self.attributedPlaceholder = NSAttributedString(string: "Search coctail", attributes: [NSAttributedString.Key.foregroundColor: UIColor.black.withAlphaComponent(0.5)])
@@ -33,5 +33,4 @@ class SearchField: UITextField {
         self.leftViewMode = .always
         self.rightViewMode = .always
     }
-    
 }
